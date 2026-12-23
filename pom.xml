@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  pom.xml = la "lista de compras" del proyecto para Maven.
+  Maven lee este archivo y descarga solo las librerías (dependencias) que pedimos aquí,
+  compila el código y ejecuta las pruebas. Si falta una dependencia, el import no funciona.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- "Padre": Spring Boot ya sabe qué versión de cada librería es compatible con las demás,
+         por eso abajo las dependencias no llevan <version>. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <!-- Identidad del proyecto: groupId + artifactId forman el nombre único -->
+    <groupId>com</groupId>
+    <artifactId>barberia</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>barberia</name>
+
+    <properties>
+        <!-- Versión de Java con la que se compila -->
+        <java.version>21</java.version>
+    </properties>
+
+    <dependencies>
+        <!-- Web: crea el servidor (Tomcat), los @RestController y sirve las páginas de /static -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <!-- JPA/Hibernate: convierte clases Java en tablas y nos da los Repository -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <!-- Validación: permite usar @NotBlank, @Pattern, @Min... en los DTO -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <!-- Driver: el "traductor" entre Java y PostgreSQL. runtime = solo se usa al ejecutar -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- Pruebas: JUnit y herramientas de test. test = no va dentro de la aplicación final -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Permite ejecutar con "mvnw spring-boot:run" y empaquetar un .jar ejecutable -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

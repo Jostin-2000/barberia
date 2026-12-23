@@ -1,0 +1,223 @@
+/* =============================================================
+   ESTILOS DE LA BARBERÍA (las 3 páginas usan este mismo archivo)
+   -------------------------------------------------------------
+   :root define VARIABLES de color. Se usan con var(--nombre).
+   Si quieres cambiar el color dorado de todo el sitio,
+   solo cambias --dorado aquí.
+   ============================================================= */
+:root {
+    --fondo: #f7f4ef;          /* crema claro */
+    --superficie: #ffffff;
+    --texto: #1c1917;
+    --suave: #78716c;
+    --borde: #e7e2da;
+
+    --oscuro: #1c1917;         /* barra superior */
+    --dorado: #b8893b;         /* color de acento */
+    --dorado-oscuro: #96701f;
+    --dorado-claro: #f6ecd9;
+
+    --verde: #15803d;  --verde-claro: #dcfce7;
+    --azul: #1d4ed8;   --azul-claro: #dbeafe;
+    --rojo: #b91c1c;   --rojo-claro: #fee2e2;
+    --gris: #57534e;   --gris-claro: #e7e5e4;
+
+    --sombra: 0 1px 2px rgba(28, 25, 23, .05), 0 6px 18px rgba(28, 25, 23, .07);
+    --radio: 14px;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }   /* box-sizing: el padding no agranda las cajas */
+[hidden] { display: none !important; }                 /* el atributo hidden siempre oculta */
+body { font-family: "Segoe UI", system-ui, Arial, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.45; }
+h2 { font-size: 1.1rem; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.suave { color: var(--suave); }
+.contenedor { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Barra superior con el menú ---------- */
+.barra {
+    position: sticky; top: 0; z-index: 10;      /* se queda arriba al hacer scroll */
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    padding: 12px 24px; background: var(--oscuro); color: #fff;
+}
+.marca { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+.logo { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--dorado); font-size: 1.3rem; }
+.marca strong { display: block; font-size: 1.05rem; letter-spacing: .02em; }
+.marca small { color: #d6d3d1; }
+.barra nav { margin-left: auto; display: flex; gap: 4px; }   /* margin-left:auto empuja el menú a la derecha */
+.barra nav a { color: #e7e5e4; text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 500; }
+.barra nav a:hover { background: rgba(255, 255, 255, .08); }
+.barra nav a.activo { background: var(--dorado); color: #fff; }
+
+/* ---------- Portada de la página de reservas ---------- */
+.portada {
+    text-align: center; color: #fff; padding: 44px 20px 70px;
+    background: linear-gradient(135deg, #292524, #44403c);
+}
+.portada h1 { font-size: 2rem; margin-bottom: 6px; }
+.portada p { color: #d6d3d1; }
+
+/* ---------- Botones ---------- */
+button {
+    font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 10px;
+    padding: 10px 18px; background: var(--dorado); color: #fff;
+    transition: background .15s, border-color .15s, transform .1s;
+}
+button:hover { background: var(--dorado-oscuro); }
+button:active { transform: scale(.98); }
+button:focus-visible, a:focus-visible { outline: 3px solid #e9c98a; outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+button.secundario { background: var(--superficie); color: var(--texto); border: 1px solid var(--borde); }
+button.secundario:hover { border-color: #c9c2b8; background: #fbfaf8; }
+button.peligro { background: var(--superficie); color: var(--rojo); border: 1px solid #fecaca; }
+button.peligro:hover { background: var(--rojo-claro); }
+button.exito { background: var(--verde); }
+button.exito:hover { background: #166534; }
+button.pequeno { padding: 6px 12px; font-size: .85rem; border-radius: 8px; }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 22px; box-shadow: var(--sombra); }
+.vacio { color: var(--suave); text-align: center; padding: 18px 8px; }
+
+/* ---------- Página de reservas: pasos a la izquierda, resumen a la derecha ---------- */
+.reserva { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; margin-top: -40px; align-items: start; }
+.pasos { display: flex; flex-direction: column; gap: 18px; }
+.paso { transition: opacity .2s; }
+.paso.bloqueado { opacity: .45; pointer-events: none; }  /* se ve apagado y no se puede tocar */
+.numero { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--oscuro); color: #fff; font-size: .9rem; }
+
+/* Tarjetas que se pueden elegir (servicios y barberos) */
+.rejilla { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.opcion {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left;
+    padding: 14px; background: var(--superficie); color: var(--texto);
+    border: 2px solid var(--borde); font-weight: 500;
+}
+.opcion:hover { background: var(--superficie); border-color: #d8c39b; }
+.opcion.elegida { border-color: var(--dorado); background: var(--dorado-claro); }
+.opcion strong { font-size: 1rem; }
+.opcion small { color: var(--suave); }
+.opcion .precio { color: var(--dorado-oscuro); font-weight: 700; }
+.opcion.barbero { flex-direction: row; align-items: center; gap: 12px; }
+
+/* Círculo con iniciales */
+.avatar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: var(--oscuro); color: #fff; font-weight: 700; }
+
+/* Días: fila que se desplaza de lado en pantallas pequeñas */
+.dias { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+.dia {
+    min-width: 70px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 10px 6px; background: var(--superficie); color: var(--texto); border: 2px solid var(--borde); font-weight: 500;
+}
+.dia:hover { background: var(--superficie); border-color: #d8c39b; }
+.dia .grande { font-size: 1.35rem; font-weight: 700; line-height: 1; }
+.dia small { color: var(--suave); text-transform: capitalize; font-size: .78rem; }
+.dia.elegida { background: var(--oscuro); border-color: var(--oscuro); color: #fff; }
+.dia.elegida small { color: #d6d3d1; }
+
+/* Horas */
+.horas { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+.hora { background: var(--superficie); color: var(--texto); border: 2px solid var(--borde); padding: 10px 0; font-variant-numeric: tabular-nums; }
+.hora:hover { background: var(--superficie); border-color: var(--dorado); }
+.hora.elegida { background: var(--dorado); border-color: var(--dorado); color: #fff; }
+
+/* Formularios */
+.campos { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+.campos .completo { grid-column: 1 / -1; }  /* ocupa las dos columnas */
+label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--gris); }
+input, textarea, select { font: inherit; font-weight: 400; color: var(--texto); padding: 10px 12px; border: 1px solid var(--borde); border-radius: 10px; background: #fff; }
+textarea { resize: vertical; min-height: 64px; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--dorado); box-shadow: 0 0 0 3px rgba(184, 137, 59, .18); }
+input:user-invalid { border-color: #f87171; }   /* rojo solo después de que el usuario escribió mal */
+.error-form { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: var(--rojo-claro); color: var(--rojo); font-weight: 600; font-size: .9rem; }
+.boton-grande { width: 100%; margin-top: 16px; padding: 14px; font-size: 1.05rem; }
+
+/* Resumen lateral */
+.resumen { position: sticky; top: 90px; }
+.resumen dl { display: grid; gap: 12px; }
+.resumen dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); }
+.resumen dd { font-weight: 600; }
+.resumen .total { border-top: 1px dashed var(--borde); padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline; }
+.resumen .total strong { font-size: 1.6rem; color: var(--dorado-oscuro); }
+
+/* "¿Ya tienes turno?" */
+.consulta { margin: 28px auto 40px; }
+.form-linea { display: flex; gap: 10px; flex-wrap: wrap; }
+.form-linea input { flex: 1; min-width: 200px; }
+.fila { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--borde); }
+.fila:last-child { border-bottom: 0; }
+.fila .datos { flex: 1; min-width: 0; }
+.fila .datos small { display: block; color: var(--suave); }
+
+/* ---------- Ventanas (dialog) ---------- */
+dialog { margin: auto; border: 0; border-radius: 18px; padding: 0; width: min(520px, calc(100% - 32px)); box-shadow: 0 25px 60px rgba(0, 0, 0, .3); color: var(--texto); }
+dialog::backdrop { background: rgba(28, 25, 23, .6); backdrop-filter: blur(2px); }
+.ventana { padding: 26px; }
+.ventana > h2 { font-size: 1.25rem; margin-bottom: 4px; }
+.botones-ventana { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+
+/* Comprobante de reserva */
+.comprobante { text-align: center; }
+.comprobante .check { width: 70px; height: 70px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; background: var(--verde); color: #fff; font-size: 2rem; }
+.comprobante dl { text-align: left; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 18px 0 0; padding: 16px; border-radius: 12px; background: #faf8f4; border: 1px dashed #d6cfc4; }
+.comprobante dt { color: var(--suave); }
+.comprobante dd { font-weight: 600; }
+
+/* ---------- Etiquetas de estado (la clase coincide con el enum de Java) ---------- */
+.etiqueta { display: inline-block; font-size: .72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.estado-RESERVADO  { background: var(--azul-claro);  color: var(--azul); }
+.estado-COMPLETADO { background: var(--verde-claro); color: var(--verde); }
+.estado-CANCELADO  { background: var(--gris-claro);  color: var(--gris); }
+.estado-NO_ASISTIO { background: var(--rojo-claro);  color: var(--rojo); }
+.etiqueta.activo   { background: var(--verde-claro); color: var(--verde); }
+.etiqueta.inactivo { background: var(--gris-claro);  color: var(--gris); }
+
+/* ---------- Agenda ---------- */
+.encabezado { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 28px 0 20px; }
+.encabezado h1 { font-size: 1.6rem; }
+.selector-fecha { display: flex; gap: 8px; align-items: center; }
+.estadisticas { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 22px; }
+.estadistica p { color: var(--suave); font-size: .85rem; }
+.estadistica strong { font-size: 1.7rem; }
+.tablero { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; margin-bottom: 40px; }
+.columna { background: #efebe4; border-radius: var(--radio); padding: 14px; }
+.columna-cabecera { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.columna-cabecera small { display: block; color: var(--suave); }
+.turno { background: var(--superficie); border-radius: 12px; padding: 14px; margin-bottom: 10px; border-left: 5px solid var(--azul); box-shadow: var(--sombra); }
+.turno.COMPLETADO { border-left-color: var(--verde); }
+.turno.CANCELADO, .turno.NO_ASISTIO { border-left-color: #a8a29e; opacity: .7; }
+.turno-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.turno-hora { font-weight: 800; font-variant-numeric: tabular-nums; }
+.turno p { font-size: .9rem; }
+.turno .nota { margin-top: 6px; padding: 4px 8px; border-radius: 6px; background: var(--dorado-claro); color: var(--dorado-oscuro); font-weight: 600; }
+.turno-acciones { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+
+/* ---------- Gestión ---------- */
+.dos-columnas { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); align-items: start; margin-bottom: 40px; }
+.cabecera-seccion { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.cabecera-seccion h2 { margin: 0; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); padding: 10px 8px; border-bottom: 1px solid var(--borde); }
+td { padding: 10px 8px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+tr.inactivo td { opacity: .55; }
+td small { display: block; color: var(--suave); }
+.acciones { display: flex; gap: 6px; justify-content: flex-end; }
+
+/* ---------- Aviso flotante ---------- */
+.aviso { position: fixed; right: 24px; bottom: 24px; z-index: 20; max-width: 380px; padding: 14px 18px; border-radius: 12px; background: #14532d; color: #fff; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, .2); animation: aparecer .25s ease; }
+.aviso.error { background: var(--rojo); }
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Pantallas pequeñas (celular) ---------- */
+@media (max-width: 900px) {
+    /* minmax(0, 1fr) en vez de 1fr: así la fila de días (muy larga) se desplaza
+       dentro de su tarjeta y no ensancha toda la página */
+    .reserva, .campos, .dos-columnas { grid-template-columns: minmax(0, 1fr); }
+    .resumen { position: static; }
+    .tarjeta { padding: 16px; }
+    .acciones { flex-direction: column; align-items: stretch; }  /* botones uno debajo del otro */
+    th, td { padding: 8px 4px; }
+    .barra nav { margin-left: 0; width: 100%; overflow-x: auto; }
+    .portada h1 { font-size: 1.5rem; }
+}

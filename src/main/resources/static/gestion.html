@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- GESTIÓN: crear, editar y activar/desactivar barberos y servicios -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión | Barbería El Filo</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="barra">
+    <a class="marca" href="index.html">
+        <span class="logo">✂</span>
+        <span><strong>Barbería El Filo</strong><small>Turnos en línea</small></span>
+    </a>
+    <nav>
+        <a href="index.html">Reservar</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="gestion.html" class="activo">Gestión</a>
+    </nav>
+</header>
+
+<main class="contenedor">
+    <div class="encabezado">
+        <div>
+            <h1>Gestión</h1>
+            <p class="suave">Barberos, horarios, servicios y precios</p>
+        </div>
+    </div>
+
+    <div class="dos-columnas">
+        <section class="tarjeta">
+            <div class="cabecera-seccion">
+                <h2>Barberos</h2>
+                <button type="button" id="btnNuevoBarbero">+ Nuevo barbero</button>
+            </div>
+            <table>
+                <thead><tr><th>Barbero</th><th>Horario</th><th>Estado</th><th></th></tr></thead>
+                <tbody id="tablaBarberos"></tbody>
+            </table>
+        </section>
+
+        <section class="tarjeta">
+            <div class="cabecera-seccion">
+                <h2>Servicios</h2>
+                <button type="button" id="btnNuevoServicio">+ Nuevo servicio</button>
+            </div>
+            <table>
+                <thead><tr><th>Servicio</th><th>Duración</th><th>Precio</th><th></th></tr></thead>
+                <tbody id="tablaServicios"></tbody>
+            </table>
+        </section>
+    </div>
+</main>
+
+<!-- Ventana para crear o editar un barbero. Los name coinciden con BarberoRequest.java -->
+<dialog id="ventanaBarbero">
+    <form id="formBarbero" class="ventana" novalidate>
+        <h2 id="tituloBarbero">Nuevo barbero</h2>
+        <p class="suave" style="margin-bottom:16px">El horario define qué horas se ofrecen al reservar.</p>
+        <div class="campos">
+            <label class="completo">Nombre
+                <input name="nombre" required maxlength="60">
+            </label>
+            <label class="completo">Especialidad (opcional)
+                <input name="especialidad" maxlength="80" placeholder="Ej: Degradados">
+            </label>
+            <label>Entrada
+                <input name="horaInicio" type="time" required step="900">
+            </label>
+            <label>Salida
+                <input name="horaFin" type="time" required step="900">
+            </label>
+        </div>
+        <p class="error-form" hidden></p>
+        <div class="botones-ventana">
+            <button type="button" class="secundario" data-cerrar>Cancelar</button>
+            <button type="submit">Guardar</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- Ventana para crear o editar un servicio. Los name coinciden con ServicioRequest.java -->
+<dialog id="ventanaServicio">
+    <form id="formServicio" class="ventana" novalidate>
+        <h2 id="tituloServicio">Nuevo servicio</h2>
+        <p class="suave" style="margin-bottom:16px">Cambiar el precio no afecta a los turnos ya reservados.</p>
+        <div class="campos">
+            <label class="completo">Nombre
+                <input name="nombre" required maxlength="60">
+            </label>
+            <label>Duración (minutos)
+                <input name="duracionMinutos" type="number" required min="5" max="240" step="5">
+            </label>
+            <label>Precio ($)
+                <input name="precio" type="number" required min="0.01" step="0.01">
+            </label>
+            <label class="completo">Descripción (opcional)
+                <textarea name="descripcion" maxlength="200"></textarea>
+            </label>
+        </div>
+        <p class="error-form" hidden></p>
+        <div class="botones-ventana">
+            <button type="button" class="secundario" data-cerrar>Cancelar</button>
+            <button type="submit">Guardar</button>
+        </div>
+    </form>
+</dialog>
+
+<div id="aviso" class="aviso" hidden></div>
+
+<script src="js/comun.js"></script>
+<script src="js/gestion.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- AGENDA: el personal ve los turnos del día, una columna por barbero -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agenda | Barbería El Filo</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="barra">
+    <a class="marca" href="index.html">
+        <span class="logo">✂</span>
+        <span><strong>Barbería El Filo</strong><small>Turnos en línea</small></span>
+    </a>
+    <nav>
+        <a href="index.html">Reservar</a>
+        <a href="agenda.html" class="activo">Agenda</a>
+        <a href="gestion.html">Gestión</a>
+    </nav>
+</header>
+
+<main class="contenedor">
+    <div class="encabezado">
+        <div>
+            <h1>Agenda del día</h1>
+            <p class="suave" id="textoFecha"></p>
+        </div>
+        <!-- Cambiar de día: anterior, calendario, siguiente y "hoy" -->
+        <div class="selector-fecha">
+            <button type="button" class="secundario" id="btnAnterior" aria-label="Día anterior">‹</button>
+            <input type="date" id="fecha">
+            <button type="button" class="secundario" id="btnSiguiente" aria-label="Día siguiente">›</button>
+            <button type="button" class="secundario" id="btnHoy">Hoy</button>
+        </div>
+    </div>
+
+    <!-- Totales del día (vienen en AgendaResponse) -->
+    <section class="estadisticas">
+        <div class="tarjeta estadistica"><p>Pendientes</p><strong id="numReservados">0</strong></div>
+        <div class="tarjeta estadistica"><p>Completados</p><strong id="numCompletados">0</strong></div>
+        <div class="tarjeta estadistica"><p>Cancelados / no asistió</p><strong id="numCancelados">0</strong></div>
+        <div class="tarjeta estadistica"><p>Ingresos del día</p><strong id="ingresos">$0.00</strong></div>
+    </section>
+
+    <!-- Una columna por barbero (se crean desde agenda.js) -->
+    <section id="tablero" class="tablero"></section>
+</main>
+
+<div id="aviso" class="aviso" hidden></div>
+
+<script src="js/comun.js"></script>
+<script src="js/agenda.js"></script>
+</body>
+</html>

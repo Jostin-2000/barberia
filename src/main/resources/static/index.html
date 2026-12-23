@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!--
+  PÁGINA PRINCIPAL: el cliente reserva su turno en 4 pasos.
+  Spring Boot sirve automáticamente los archivos de la carpeta "static":
+  index.html se abre en http://localhost:8083/
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- viewport: hace que la página se adapte al ancho del celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reservar turno | Barbería El Filo</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Barra superior: logo y menú (se repite en las 3 páginas) -->
+<header class="barra">
+    <a class="marca" href="index.html">
+        <span class="logo">✂</span>
+        <span><strong>Barbería El Filo</strong><small>Turnos en línea</small></span>
+    </a>
+    <nav>
+        <a href="index.html" class="activo">Reservar</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="gestion.html">Gestión</a>
+    </nav>
+</header>
+
+<section class="portada">
+    <h1>Reserva tu turno en minutos</h1>
+    <p>Elige el servicio, tu barbero favorito y la hora que más te convenga.</p>
+</section>
+
+<main class="contenedor">
+    <div class="reserva">
+        <!-- Columna izquierda: los pasos. "bloqueado" = apagado hasta completar el anterior -->
+        <div class="pasos">
+            <section class="tarjeta paso">
+                <h2><span class="numero">1</span> Elige el servicio</h2>
+                <div id="listaServicios" class="rejilla"></div>
+            </section>
+
+            <section class="tarjeta paso bloqueado" id="pasoBarbero">
+                <h2><span class="numero">2</span> Elige tu barbero</h2>
+                <div id="listaBarberos" class="rejilla"></div>
+            </section>
+
+            <section class="tarjeta paso bloqueado" id="pasoHora">
+                <h2><span class="numero">3</span> Elige el día y la hora</h2>
+                <div id="listaDias" class="dias"></div>
+                <p id="textoHoras" class="suave" style="margin:14px 0 10px">Horas disponibles</p>
+                <div id="listaHoras" class="horas"></div>
+            </section>
+
+            <section class="tarjeta paso bloqueado" id="pasoDatos">
+                <h2><span class="numero">4</span> Tus datos</h2>
+                <!-- novalidate: las validaciones las revisamos nosotros en JS (y luego Java) -->
+                <form id="formReserva" novalidate>
+                    <div class="campos">
+                        <label>Nombre
+                            <input name="nombreCliente" required maxlength="80" placeholder="Ej: Juan Pérez">
+                        </label>
+                        <label>Teléfono
+                            <!-- pattern: exactamente 10 números (igual que @Pattern en TurnoRequest.java) -->
+                            <input name="telefono" required pattern="\d{10}" maxlength="10"
+                                   inputmode="numeric" placeholder="0991234567">
+                        </label>
+                        <label class="completo">Nota para el barbero (opcional)
+                            <textarea name="nota" maxlength="150" placeholder="Ej: degradado bajo, sin tocar la barba"></textarea>
+                        </label>
+                    </div>
+                    <p class="error-form" hidden></p>
+                    <button type="submit" class="boton-grande" id="btnReservar">Confirmar reserva</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- Columna derecha: resumen que se va llenando -->
+        <aside class="tarjeta resumen">
+            <h2>Tu reserva</h2>
+            <dl>
+                <div><dt>Servicio</dt><dd id="resServicio">—</dd></div>
+                <div><dt>Barbero</dt><dd id="resBarbero">—</dd></div>
+                <div><dt>Fecha</dt><dd id="resFecha">—</dd></div>
+                <div><dt>Hora</dt><dd id="resHora">—</dd></div>
+                <div class="total"><dt>Total</dt><strong id="resTotal">$0.00</strong></div>
+            </dl>
+        </aside>
+    </div>
+
+    <!-- Consultar y cancelar turnos propios -->
+    <section class="tarjeta consulta">
+        <h2>¿Ya tienes un turno?</h2>
+        <p class="suave" style="margin-bottom:12px">Escribe tu teléfono para verlo o cancelarlo.</p>
+        <form id="formConsulta" class="form-linea">
+            <input name="telefono" required pattern="\d{10}" maxlength="10" inputmode="numeric" placeholder="0991234567">
+            <button type="submit" class="secundario">Buscar mis turnos</button>
+        </form>
+        <div id="misTurnos"></div>
+    </section>
+</main>
+
+<!-- Ventana de confirmación. <dialog> es una ventana nativa del navegador -->
+<dialog id="ventanaComprobante">
+    <div class="ventana comprobante">
+        <div class="check">✓</div>
+        <h2 style="justify-content:center">¡Turno reservado!</h2>
+        <p class="suave">Te esperamos. Llega 5 minutos antes.</p>
+        <dl id="datosComprobante"></dl>
+        <div class="botones-ventana" style="justify-content:center">
+            <button type="button" data-cerrar>Listo</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- Mensaje flotante -->
+<div id="aviso" class="aviso" hidden></div>
+
+<!-- Orden importante: primero comun.js (funciones compartidas) y luego el de la página -->
+<script src="js/comun.js"></script>
+<script src="js/reservar.js"></script>
+</body>
+</html>
